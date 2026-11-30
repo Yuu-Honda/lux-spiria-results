@@ -400,3 +400,17 @@ Rebuild the dated pages and catalog update after independent approval:
 PYTHONDONTWRITEBYTECODE=1 python3 -B tools/no_diagnostic_publication.py --no-diagnostic /absolute/path/to/approved-public-export.json
 ```
 <!-- NO_DIAGNOSTIC_STUDY_END -->
+
+<!-- ONE_RECORD_STUDY_START -->
+## Saved judgment with one original record — 2026-11-30
+
+[日本語](https://yuu-honda.github.io/lux-spiria-results/studies/2026-11-30-one-record/) / [English](https://yuu-honda.github.io/lux-spiria-results/studies/2026-11-30-one-record/en.html) / [Public JSON](data/one-record-2026-11-30.json) / [SHIORI check JSON](data/shiori-resonance-2026-11-30.json)
+
+Acceptance was 3/6 with one original, 5/6 with the same original and the saved judgment, and 6/6 with six originals. The paired one-record conditions differed by +2 accepted artifacts. All 18 choices, outcomes, inputs, and limits are recorded in the dated pages.
+
+Rebuild from an independently approved public export:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3 -B tools/build_pages.py --one-record /absolute/path/to/approved-public-export.json --shiori-resonance /absolute/path/to/reviewed-shiori.json
+```
+<!-- ONE_RECORD_STUDY_END -->

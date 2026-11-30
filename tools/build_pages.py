@@ -60,6 +60,9 @@ JUDGMENT_D = JUDGMENT_PUBLICATION.optional_summary(ROOT)
 _no_diagnostic_spec = importlib.util.spec_from_file_location('no_diagnostic_publication', ROOT / 'tools/no_diagnostic_publication.py')
 NO_DIAGNOSTIC_PUBLICATION = importlib.util.module_from_spec(_no_diagnostic_spec)
 _no_diagnostic_spec.loader.exec_module(NO_DIAGNOSTIC_PUBLICATION)
+_one_record_spec = importlib.util.spec_from_file_location('one_record_publication', ROOT / 'tools/one_record_publication.py')
+ONE_RECORD_PUBLICATION = importlib.util.module_from_spec(_one_record_spec)
+_one_record_spec.loader.exec_module(ONE_RECORD_PUBLICATION)
 
 def T(ja, en, lang): return ja if lang == 'ja' else en
 
@@ -156,6 +159,10 @@ def landing(lang):
         followup = NO_DIAGNOSTIC_PUBLICATION.installed_data(ROOT)
         if followup is not None:
             html = NO_DIAGNOSTIC_PUBLICATION.integrate_listing(html, lang, followup)
+            one_record = ONE_RECORD_PUBLICATION.installed_data(ROOT)
+            if one_record is not None:
+                html = ONE_RECORD_PUBLICATION.integrate_listing(html, lang, one_record)
+                html = NO_DIAGNOSTIC_PUBLICATION.integrate_listing(html, lang, followup)
     return html
 
 def study(lang):
@@ -335,11 +342,22 @@ if __name__ == '__main__':
     parser.add_argument('--judgment-transfer', type=Path, help='Independently audited judgment-transfer public export only')
     parser.add_argument('--judgment-transfer-replay', type=Path, help='Audited own-authored judgment-transfer saved-work package')
     parser.add_argument('--no-diagnostic', type=Path, help='Independently audited November 27 public export')
+    parser.add_argument('--one-record', type=Path, help='Independently audited November 30 public export')
+    parser.add_argument('--shiori-resonance', type=Path, help='Reviewed November 30 SHIORI probe JSON')
     args = parser.parse_args()
     # Keep this activation isolated: validate a complete update plan before the
     # historical builders can write or replace any previously published bytes.
     judgment_requested = args.judgment_transfer is not None or args.judgment_transfer_replay is not None
     older_activation = any(value is not None for value in (args.tool_observation_loop, args.experience_retention_delayed, args.experience_retention_delayed_replay, args.experience_retention_delayed_zip, args.experience_action_loop))
+    previous_activation = args.no_diagnostic is not None or judgment_requested or older_activation
+    one_record_requested = args.one_record is not None or args.shiori_resonance is not None
+    if one_record_requested and previous_activation:
+        parser.error('Use --one-record separately from earlier study activation flags.')
+    if one_record_requested or (not previous_activation and (ROOT / ONE_RECORD_PUBLICATION.DATA).is_file()):
+        one_record_updates = ONE_RECORD_PUBLICATION.prepare_updates(ROOT, args.one_record, args.shiori_resonance)
+        ONE_RECORD_PUBLICATION.apply_updates(one_record_updates, ROOT)
+        print('Built the audited November 30 study.')
+        raise SystemExit(0)
     if args.no_diagnostic is not None and (judgment_requested or older_activation):
         parser.error('Use --no-diagnostic separately from earlier study activation flags.')
     if args.no_diagnostic is not None or (not judgment_requested and not older_activation and (ROOT / NO_DIAGNOSTIC_PUBLICATION.DATA).is_file()):

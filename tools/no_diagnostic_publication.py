@@ -21,6 +21,7 @@ MECHANISMS = {'W01': 'A', 'W02': 'A', 'W04': 'B', 'W05': 'B'}
 ARMS = ('raw_only', 'raw_plus_judgment')
 PHASES = ('same_version', 'changed_version')
 SITE_MARKER = re.compile(r'<aside class="finding-callout" id="no-diagnostic-followup"[^>]*>.*?</aside>\n', re.S)
+ONE_RECORD_PANEL = re.compile(r'<aside class="finding-callout" id="one-record-followup"[^>]*>.*?</aside>\n', re.S)
 README_START = '<!-- NO_DIAGNOSTIC_STUDY_START -->'
 README_END = '<!-- NO_DIAGNOSTIC_STUDY_END -->'
 
@@ -343,15 +344,28 @@ def render(data, lang):
 
 def integrate_listing(html, lang, data):
     html = SITE_MARKER.sub('', html)
+    one_record = ONE_RECORD_PANEL.search(html)
+    if one_record is not None:
+        html = ONE_RECORD_PANEL.sub('', html)
     anchor = re.search(r'<section class="section" id="studies"[^>]*><div class="section-heading">.*?</div>', html, re.S)
     require(anchor is not None, 'Study list anchor missing')
-    number = html.count('<article class="study-card"') + 1
+    number = html.count('<article class="study-card"') + 1 + int(one_record is not None)
     link = STUDY + ('index.html' if lang == 'ja' else 'en.html')
     panel = f'''<aside class="finding-callout" id="no-diagnostic-followup" aria-labelledby="no-diagnostic-followup-title"><time datetime="{DATE}">{DATE}</time><h2 id="no-diagnostic-followup-title"><a href="{link}">{title(lang)} ↗</a></h2><p>{finding(data, lang)}</p></aside>
 '''
+    if one_record is not None:
+        panel = one_record.group() + panel
     html = html[:anchor.end()] + panel + html[anchor.end():]
-    hero = f'''<div class="status-strip"><span>{choose(lang, '現行の操作を試せない条件での追試', 'Follow-up without current-operation tests')}</span><small>UPDATED / {DATE}</small></div>
-<div class="hero-metrics"><div class="metric"><strong>{number}</strong><span>{choose(lang, '公開研究', 'Published studies')}</span><small>2026-10-13 / {DATE}</small></div><div class="metric"><strong>4</strong><span>{choose(lang, '比較した履歴', 'Matched histories')}</span><small>{choose(lang, '2機構・各2履歴', 'Two mechanisms, two histories each')}</small></div><div class="metric"><strong>16</strong><span>{choose(lang, '新規AIコンテキスト', 'Fresh AI contexts')}</span><small>{choose(lang, '2条件・2種類の版・各4件', 'Two conditions × two versions × four histories')}</small></div></div>'''
+    end_date = '2026-11-30' if one_record else DATE
+    histories, contexts = (6, 18) if one_record else (4, 16)
+    title_text = choose(lang, '原記録1件の追試', 'Follow-up with one original record') if one_record else choose(
+        lang, '現行の操作を試せない条件での追試', 'Follow-up without current-operation tests')
+    history_note = choose(lang, '2機構・各3履歴', 'Two mechanisms, three histories each') if one_record else choose(
+        lang, '2機構・各2履歴', 'Two mechanisms, two histories each')
+    context_note = choose(lang, '3条件・各6件', 'Three conditions, six histories each') if one_record else choose(
+        lang, '2条件・2種類の版・各4件', 'Two conditions × two versions × four histories')
+    hero = f'''<div class="status-strip"><span>{title_text}</span><small>UPDATED / {end_date}</small></div>
+<div class="hero-metrics"><div class="metric"><strong>{number}</strong><span>{choose(lang, '公開研究', 'Published studies')}</span><small>2026-10-13 / {end_date}</small></div><div class="metric"><strong>{histories}</strong><span>{choose(lang, '比較した履歴', 'Matched histories')}</span><small>{history_note}</small></div><div class="metric"><strong>{contexts}</strong><span>{choose(lang, '新規AIコンテキスト', 'Fresh AI contexts')}</span><small>{context_note}</small></div></div>'''
     html, changed = re.subn(r'<div class="status-strip">.*?</div>\n<div class="hero-metrics">.*?</div></div>', lambda _: hero, html, count=1, flags=re.S)
     require(changed == 1, 'Study count anchor missing')
     return html
