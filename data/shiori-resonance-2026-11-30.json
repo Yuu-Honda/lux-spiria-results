@@ -1,0 +1,865 @@
+{
+  "capture": {
+    "gram_entries": 172,
+    "messages": 5,
+    "semantic_review": "not_performed",
+    "source_sha256": "2a62ab551fd03b3b67e55ded95bb19a82eaa9beb8790f1cbc6ea846a3fa29de4",
+    "state": "captured_and_reread"
+  },
+  "collected_at_utc": "2026-11-30T04:15:37.011386+00:00",
+  "db_bytes_unchanged_through_queries": true,
+  "default_proposed_labels": {
+    "anchor-envelope": 0,
+    "anchor-ticket": 0,
+    "joint-scene": 0,
+    "one-path-chime": 0,
+    "one-path-room": 0
+  },
+  "engine_version": "shiori.v0.2",
+  "parser_version": "bounded-ja-cues.v1",
+  "queries": {
+    "capture_only": {
+      "diagnostics": {
+        "aggregation": "sum_best_per_cue",
+        "direct_candidates": 0,
+        "episodes_in_scope": 0,
+        "graph_budget_exceeded": false,
+        "graph_expansions": 0,
+        "lexical_state": "searched",
+        "stale_semantic_batches": []
+      },
+      "literal": [
+        "anchor-envelope"
+      ],
+      "parsed_cues": [],
+      "recognized_cues": [],
+      "semantic": [],
+      "text": "青い封筒"
+    },
+    "default_parser": {
+      "diagnostics": {
+        "aggregation": "sum_best_per_cue",
+        "direct_candidates": 0,
+        "episodes_in_scope": 5,
+        "graph_budget_exceeded": false,
+        "graph_expansions": 0,
+        "lexical_state": "searched",
+        "stale_semantic_batches": []
+      },
+      "literal": [
+        "anchor-envelope"
+      ],
+      "parsed_cues": [],
+      "recognized_cues": [],
+      "semantic": [],
+      "text": "青い封筒"
+    },
+    "repeated_same_cue": {
+      "diagnostics": {
+        "aggregation": "sum_best_per_cue",
+        "direct_candidates": 1,
+        "episodes_in_scope": 5,
+        "graph_budget_exceeded": false,
+        "graph_expansions": 3,
+        "lexical_state": "searched",
+        "stale_semantic_batches": []
+      },
+      "literal": [],
+      "parsed_cues": [
+        {
+          "channel": "object",
+          "clause_end": 4,
+          "clause_start": 0,
+          "end": 4,
+          "reason": "lexical_cue_only",
+          "start": 0,
+          "state": "mention",
+          "subject": null,
+          "surface": "青い封筒",
+          "value": "青い封筒"
+        },
+        {
+          "channel": "object",
+          "clause_end": 9,
+          "clause_start": 5,
+          "end": 9,
+          "reason": "lexical_cue_only",
+          "start": 5,
+          "state": "mention",
+          "subject": null,
+          "surface": "青い封筒",
+          "value": "青い封筒"
+        }
+      ],
+      "recognized_cues": [
+        [
+          "object",
+          "青い封筒"
+        ]
+      ],
+      "semantic": [
+        {
+          "id": "anchor-envelope",
+          "origin_count": 1,
+          "rank": 1,
+          "retrieval_kind": "direct",
+          "score": 1.0,
+          "support": [
+            {
+              "cue": [
+                "object",
+                "青い封筒"
+              ],
+              "path": [],
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "id": "one-path-room",
+          "origin_count": 1,
+          "rank": 2,
+          "retrieval_kind": "associated",
+          "score": 0.2598076211353316,
+          "support": [
+            {
+              "cue": [
+                "object",
+                "青い封筒"
+              ],
+              "path": [
+                {
+                  "from": "anchor-envelope",
+                  "to": "one-path-room",
+                  "via": [
+                    "place",
+                    "控室"
+                  ]
+                }
+              ],
+              "weight": 0.2598076211353316
+            }
+          ]
+        },
+        {
+          "id": "joint-scene",
+          "origin_count": 1,
+          "rank": 3,
+          "retrieval_kind": "associated",
+          "score": 0.2598076211353316,
+          "support": [
+            {
+              "cue": [
+                "object",
+                "青い封筒"
+              ],
+              "path": [
+                {
+                  "from": "anchor-envelope",
+                  "to": "joint-scene",
+                  "via": [
+                    "place",
+                    "控室"
+                  ]
+                }
+              ],
+              "weight": 0.2598076211353316
+            }
+          ]
+        }
+      ],
+      "text": "青い封筒。青い封筒。"
+    },
+    "single_cue": {
+      "diagnostics": {
+        "aggregation": "sum_best_per_cue",
+        "direct_candidates": 1,
+        "episodes_in_scope": 5,
+        "graph_budget_exceeded": false,
+        "graph_expansions": 3,
+        "lexical_state": "searched",
+        "stale_semantic_batches": []
+      },
+      "literal": [
+        "anchor-envelope"
+      ],
+      "parsed_cues": [
+        {
+          "channel": "object",
+          "clause_end": 4,
+          "clause_start": 0,
+          "end": 4,
+          "reason": "lexical_cue_only",
+          "start": 0,
+          "state": "mention",
+          "subject": null,
+          "surface": "青い封筒",
+          "value": "青い封筒"
+        }
+      ],
+      "recognized_cues": [
+        [
+          "object",
+          "青い封筒"
+        ]
+      ],
+      "semantic": [
+        {
+          "id": "anchor-envelope",
+          "origin_count": 1,
+          "rank": 1,
+          "retrieval_kind": "direct",
+          "score": 1.0,
+          "support": [
+            {
+              "cue": [
+                "object",
+                "青い封筒"
+              ],
+              "path": [],
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "id": "one-path-room",
+          "origin_count": 1,
+          "rank": 2,
+          "retrieval_kind": "associated",
+          "score": 0.2598076211353316,
+          "support": [
+            {
+              "cue": [
+                "object",
+                "青い封筒"
+              ],
+              "path": [
+                {
+                  "from": "anchor-envelope",
+                  "to": "one-path-room",
+                  "via": [
+                    "place",
+                    "控室"
+                  ]
+                }
+              ],
+              "weight": 0.2598076211353316
+            }
+          ]
+        },
+        {
+          "id": "joint-scene",
+          "origin_count": 1,
+          "rank": 3,
+          "retrieval_kind": "associated",
+          "score": 0.2598076211353316,
+          "support": [
+            {
+              "cue": [
+                "object",
+                "青い封筒"
+              ],
+              "path": [
+                {
+                  "from": "anchor-envelope",
+                  "to": "joint-scene",
+                  "via": [
+                    "place",
+                    "控室"
+                  ]
+                }
+              ],
+              "weight": 0.2598076211353316
+            }
+          ]
+        }
+      ],
+      "text": "青い封筒"
+    },
+    "two_cues": {
+      "diagnostics": {
+        "aggregation": "sum_best_per_cue",
+        "direct_candidates": 2,
+        "episodes_in_scope": 5,
+        "graph_budget_exceeded": false,
+        "graph_expansions": 6,
+        "lexical_state": "searched",
+        "stale_semantic_batches": []
+      },
+      "literal": [],
+      "parsed_cues": [
+        {
+          "channel": "object",
+          "clause_end": 10,
+          "clause_start": 0,
+          "end": 4,
+          "reason": "lexical_cue_only",
+          "start": 0,
+          "state": "mention",
+          "subject": null,
+          "surface": "青い封筒",
+          "value": "青い封筒"
+        },
+        {
+          "channel": "object",
+          "clause_end": 10,
+          "clause_start": 0,
+          "end": 10,
+          "reason": "lexical_cue_only",
+          "start": 5,
+          "state": "mention",
+          "subject": null,
+          "surface": "木製の切符",
+          "value": "木製の切符"
+        }
+      ],
+      "recognized_cues": [
+        [
+          "object",
+          "青い封筒"
+        ],
+        [
+          "object",
+          "木製の切符"
+        ]
+      ],
+      "semantic": [
+        {
+          "id": "anchor-envelope",
+          "origin_count": 1,
+          "rank": 1,
+          "retrieval_kind": "direct",
+          "score": 0.5,
+          "support": [
+            {
+              "cue": [
+                "object",
+                "青い封筒"
+              ],
+              "path": [],
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "id": "anchor-ticket",
+          "origin_count": 1,
+          "rank": 2,
+          "retrieval_kind": "direct",
+          "score": 0.5,
+          "support": [
+            {
+              "cue": [
+                "object",
+                "木製の切符"
+              ],
+              "path": [],
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "id": "joint-scene",
+          "origin_count": 2,
+          "rank": 3,
+          "retrieval_kind": "associated",
+          "score": 0.2598076211353316,
+          "support": [
+            {
+              "cue": [
+                "object",
+                "木製の切符"
+              ],
+              "path": [
+                {
+                  "from": "anchor-ticket",
+                  "to": "joint-scene",
+                  "via": [
+                    "sensory",
+                    "チャイム"
+                  ]
+                }
+              ],
+              "weight": 0.2598076211353316
+            },
+            {
+              "cue": [
+                "object",
+                "青い封筒"
+              ],
+              "path": [
+                {
+                  "from": "anchor-envelope",
+                  "to": "joint-scene",
+                  "via": [
+                    "place",
+                    "控室"
+                  ]
+                }
+              ],
+              "weight": 0.2598076211353316
+            }
+          ]
+        },
+        {
+          "id": "one-path-chime",
+          "origin_count": 1,
+          "rank": 4,
+          "retrieval_kind": "associated",
+          "score": 0.1299038105676658,
+          "support": [
+            {
+              "cue": [
+                "object",
+                "木製の切符"
+              ],
+              "path": [
+                {
+                  "from": "anchor-ticket",
+                  "to": "one-path-chime",
+                  "via": [
+                    "sensory",
+                    "チャイム"
+                  ]
+                }
+              ],
+              "weight": 0.2598076211353316
+            }
+          ]
+        },
+        {
+          "id": "one-path-room",
+          "origin_count": 1,
+          "rank": 5,
+          "retrieval_kind": "associated",
+          "score": 0.1299038105676658,
+          "support": [
+            {
+              "cue": [
+                "object",
+                "青い封筒"
+              ],
+              "path": [
+                {
+                  "from": "anchor-envelope",
+                  "to": "one-path-room",
+                  "via": [
+                    "place",
+                    "控室"
+                  ]
+                }
+              ],
+              "weight": 0.2598076211353316
+            }
+          ]
+        }
+      ],
+      "text": "青い封筒と木製の切符"
+    },
+    "two_cues_convergence_off": {
+      "diagnostics": {
+        "aggregation": "single_best_ablation",
+        "direct_candidates": 2,
+        "episodes_in_scope": 5,
+        "graph_budget_exceeded": false,
+        "graph_expansions": 6,
+        "lexical_state": "searched",
+        "stale_semantic_batches": []
+      },
+      "literal": [],
+      "parsed_cues": [
+        {
+          "channel": "object",
+          "clause_end": 10,
+          "clause_start": 0,
+          "end": 4,
+          "reason": "lexical_cue_only",
+          "start": 0,
+          "state": "mention",
+          "subject": null,
+          "surface": "青い封筒",
+          "value": "青い封筒"
+        },
+        {
+          "channel": "object",
+          "clause_end": 10,
+          "clause_start": 0,
+          "end": 10,
+          "reason": "lexical_cue_only",
+          "start": 5,
+          "state": "mention",
+          "subject": null,
+          "surface": "木製の切符",
+          "value": "木製の切符"
+        }
+      ],
+      "recognized_cues": [
+        [
+          "object",
+          "青い封筒"
+        ],
+        [
+          "object",
+          "木製の切符"
+        ]
+      ],
+      "semantic": [
+        {
+          "id": "anchor-envelope",
+          "origin_count": 1,
+          "rank": 1,
+          "retrieval_kind": "direct",
+          "score": 0.5,
+          "support": [
+            {
+              "cue": [
+                "object",
+                "青い封筒"
+              ],
+              "path": [],
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "id": "anchor-ticket",
+          "origin_count": 1,
+          "rank": 2,
+          "retrieval_kind": "direct",
+          "score": 0.5,
+          "support": [
+            {
+              "cue": [
+                "object",
+                "木製の切符"
+              ],
+              "path": [],
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "id": "one-path-chime",
+          "origin_count": 1,
+          "rank": 3,
+          "retrieval_kind": "associated",
+          "score": 0.1299038105676658,
+          "support": [
+            {
+              "cue": [
+                "object",
+                "木製の切符"
+              ],
+              "path": [
+                {
+                  "from": "anchor-ticket",
+                  "to": "one-path-chime",
+                  "via": [
+                    "sensory",
+                    "チャイム"
+                  ]
+                }
+              ],
+              "weight": 0.2598076211353316
+            }
+          ]
+        },
+        {
+          "id": "one-path-room",
+          "origin_count": 1,
+          "rank": 4,
+          "retrieval_kind": "associated",
+          "score": 0.1299038105676658,
+          "support": [
+            {
+              "cue": [
+                "object",
+                "青い封筒"
+              ],
+              "path": [
+                {
+                  "from": "anchor-envelope",
+                  "to": "one-path-room",
+                  "via": [
+                    "place",
+                    "控室"
+                  ]
+                }
+              ],
+              "weight": 0.2598076211353316
+            }
+          ]
+        },
+        {
+          "id": "joint-scene",
+          "origin_count": 2,
+          "rank": 5,
+          "retrieval_kind": "associated",
+          "score": 0.1299038105676658,
+          "support": [
+            {
+              "cue": [
+                "object",
+                "木製の切符"
+              ],
+              "path": [
+                {
+                  "from": "anchor-ticket",
+                  "to": "joint-scene",
+                  "via": [
+                    "sensory",
+                    "チャイム"
+                  ]
+                }
+              ],
+              "weight": 0.2598076211353316
+            },
+            {
+              "cue": [
+                "object",
+                "青い封筒"
+              ],
+              "path": [
+                {
+                  "from": "anchor-envelope",
+                  "to": "joint-scene",
+                  "via": [
+                    "place",
+                    "控室"
+                  ]
+                }
+              ],
+              "weight": 0.2598076211353316
+            }
+          ]
+        }
+      ],
+      "text": "青い封筒と木製の切符"
+    },
+    "two_cues_hops_zero": {
+      "diagnostics": {
+        "aggregation": "sum_best_per_cue",
+        "direct_candidates": 2,
+        "episodes_in_scope": 5,
+        "graph_budget_exceeded": false,
+        "graph_expansions": 0,
+        "lexical_state": "searched",
+        "stale_semantic_batches": []
+      },
+      "literal": [],
+      "parsed_cues": [
+        {
+          "channel": "object",
+          "clause_end": 10,
+          "clause_start": 0,
+          "end": 4,
+          "reason": "lexical_cue_only",
+          "start": 0,
+          "state": "mention",
+          "subject": null,
+          "surface": "青い封筒",
+          "value": "青い封筒"
+        },
+        {
+          "channel": "object",
+          "clause_end": 10,
+          "clause_start": 0,
+          "end": 10,
+          "reason": "lexical_cue_only",
+          "start": 5,
+          "state": "mention",
+          "subject": null,
+          "surface": "木製の切符",
+          "value": "木製の切符"
+        }
+      ],
+      "recognized_cues": [
+        [
+          "object",
+          "青い封筒"
+        ],
+        [
+          "object",
+          "木製の切符"
+        ]
+      ],
+      "semantic": [
+        {
+          "id": "anchor-envelope",
+          "origin_count": 1,
+          "rank": 1,
+          "retrieval_kind": "direct",
+          "score": 0.5,
+          "support": [
+            {
+              "cue": [
+                "object",
+                "青い封筒"
+              ],
+              "path": [],
+              "weight": 1.0
+            }
+          ]
+        },
+        {
+          "id": "anchor-ticket",
+          "origin_count": 1,
+          "rank": 2,
+          "retrieval_kind": "direct",
+          "score": 0.5,
+          "support": [
+            {
+              "cue": [
+                "object",
+                "木製の切符"
+              ],
+              "path": [],
+              "weight": 1.0
+            }
+          ]
+        }
+      ],
+      "text": "青い封筒と木製の切符"
+    },
+    "two_cues_top_one": {
+      "diagnostics": {
+        "aggregation": "sum_best_per_cue",
+        "direct_candidates": 2,
+        "episodes_in_scope": 5,
+        "graph_budget_exceeded": false,
+        "graph_expansions": 6,
+        "lexical_state": "searched",
+        "stale_semantic_batches": []
+      },
+      "literal": [],
+      "parsed_cues": [
+        {
+          "channel": "object",
+          "clause_end": 10,
+          "clause_start": 0,
+          "end": 4,
+          "reason": "lexical_cue_only",
+          "start": 0,
+          "state": "mention",
+          "subject": null,
+          "surface": "青い封筒",
+          "value": "青い封筒"
+        },
+        {
+          "channel": "object",
+          "clause_end": 10,
+          "clause_start": 0,
+          "end": 10,
+          "reason": "lexical_cue_only",
+          "start": 5,
+          "state": "mention",
+          "subject": null,
+          "surface": "木製の切符",
+          "value": "木製の切符"
+        }
+      ],
+      "recognized_cues": [
+        [
+          "object",
+          "青い封筒"
+        ],
+        [
+          "object",
+          "木製の切符"
+        ]
+      ],
+      "semantic": [
+        {
+          "id": "anchor-envelope",
+          "origin_count": 1,
+          "rank": 1,
+          "retrieval_kind": "direct",
+          "score": 0.5,
+          "support": [
+            {
+              "cue": [
+                "object",
+                "青い封筒"
+              ],
+              "path": [],
+              "weight": 1.0
+            }
+          ]
+        }
+      ],
+      "text": "青い封筒と木製の切符"
+    }
+  },
+  "reviewed_ingest": {
+    "audit": {
+      "boundary": "Quote integrity and coverage accounting only; not verification of meaning, truth, or extraction completeness.",
+      "episodes": 5,
+      "feature_counts": {
+        "literal:mention": 8
+      },
+      "included_messages": 5,
+      "messages_without_features": [],
+      "quoted_character_coverage": {
+        "anchor-envelope": [
+          13,
+          15
+        ],
+        "anchor-ticket": [
+          13,
+          15
+        ],
+        "joint-scene": [
+          11,
+          12
+        ],
+        "one-path-chime": [
+          11,
+          12
+        ],
+        "one-path-room": [
+          8,
+          9
+        ]
+      },
+      "schema": "shiori.v0.1",
+      "skipped": [],
+      "source_messages": 5
+    },
+    "batch_id": "batch-2138db3a25eeb2d1253b",
+    "sha256": "743eb602c775edfb5e9307595a4a9ec93df8c21f9fa05dff357e56e65c8a942b",
+    "state": "stored_and_reread"
+  },
+  "reviewed_labels": {
+    "anchor-envelope": 2,
+    "anchor-ticket": 2,
+    "joint-scene": 2,
+    "one-path-chime": 1,
+    "one-path-room": 1
+  },
+  "reviewed_lexicon": {
+    "object": {
+      "木製の切符": [],
+      "青い封筒": []
+    },
+    "place": {
+      "控室": []
+    },
+    "sensory": {
+      "チャイム": []
+    }
+  },
+  "scenes": {
+    "anchor-envelope": "青い封筒。控室で棚を片づけた。",
+    "anchor-ticket": "木製の切符。チャイムが鳴った。",
+    "joint-scene": "控室でチャイムを聞いた。",
+    "one-path-chime": "チャイムは夕方に鳴った。",
+    "one-path-room": "控室で窓を開けた。"
+  },
+  "schema": "lux-spiria-shiori-resonance-fixture.v1",
+  "scope": "engineered_Japanese_five_scene_fixture",
+  "source_commit": "092343ad28d1e3560317b32da836099ae5d5d8ee",
+  "source_files_sha256": {
+    "shiori.py": "c7db8d2d5417839ffc88d890fb6bfef039f8bbafca8bbb9e5f3938c8538a9052",
+    "shiori_v02.py": "d99fe280839ec45f04e69e7c44be1e58609121f66282c89ea4eb47d1a4f245ff"
+  }
+}
